@@ -39,7 +39,7 @@ jobs:
       # The site reads the curated data and the scripts one level above it.
       - run: npm run build
         working-directory: site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           # Path is relative to the repository root, not the working directory.
           path: site/dist
