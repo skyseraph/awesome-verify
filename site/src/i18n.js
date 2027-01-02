@@ -169,13 +169,13 @@ const catalogText = (noun, pageIntro, empty) => Object.fromEntries(["en", "zh"].
 
 export const papersCopy = catalogText(
   paperNoun,
-  { en: "Research on AI-native quality care, labelled along care stage, verification depth, box type, role, survey coverage, and contribution; the filters combine.", zh: "AI Native 质量看护方向的研究论文，按看护环节、验证层、盒型、角色、综述覆盖与贡献类型打标签，可组合筛选。" },
+  { en: "Research on quality assurance and verification for the AI-native software development lifecycle.", zh: "面向 AI Native SDLC 的质量保障看护研究论文" },
   { en: ["No papers found", "Try removing one of the filters or widening the year range.", "Reset all filters"], zh: ["没有符合条件的论文", "可以尝试减少筛选条件，或扩大年份范围。", "重置全部筛选"] },
 );
 
 export const projectsCopy = catalogText(
   projectNoun,
-  { en: "Open-source projects that verify and test what AI generates: review bots, test generators, guardrails and sandboxes, static analysis, fuzzers, and the pipelines that orchestrate them.", zh: "对 AI 产出做验证与测试的开源项目：评审 Bot、测试生成器、护栏与沙箱、静态分析、模糊测试器，以及编排它们的流水线。" },
+  { en: "Open-source verification and testing engineering for the AI-native software development lifecycle.", zh: "面向 AI Native SDLC 的质量保障看护开源验证和测试工程" },
   { en: ["No projects found", "Try removing one of the filters or widening the year range.", "Reset all filters"], zh: ["没有符合条件的开源项目", "可以尝试减少筛选条件，或扩大年份范围。", "重置全部筛选"] },
 );
 
