@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="608" viewBox="0 0 960 608" role="img" aria-labelledby="title desc">
+  <title id="title">Reading the labels</title>
+  <desc id="desc">The paper SWT-Bench with its six labels on the left, and on the right the filter Code care, Dynamic, Benchmark, Classic, which matches 3 of 1365 papers.</desc>
+  <rect x="1" y="1" width="958" height="606" rx="18" fill="#0e1116" stroke="#262d37"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="52" y="60" font-size="17" font-weight="700" fill="#f1f5f9">A paper carries six labels</text>
+    <text x="528" y="60" font-size="17" font-weight="700" fill="#f1f5f9">A filter is a set of labels</text>
+    <rect x="32" y="76" width="420" height="500" rx="12" fill="#0e1116" stroke="#36404d"/>
+    <rect x="508" y="76" width="420" height="500" rx="12" fill="#0e1116" stroke="#36404d"/>
+    <text x="52" y="110" font-size="17" font-weight="700" fill="#c7d2fe">SWT-Bench</text>
+    <text x="52" y="132" font-size="12.5" font-weight="500" fill="#94a3b8">2024 · arXiv preprint</text>
+    <text x="52" y="172" font-size="12" font-weight="600" fill="#94a3b8">Contribution</text>
+    <text x="52" y="190" font-size="13.5" font-weight="650" fill="#f1f5f9">Benchmark</text>
+    <text x="52" y="221" font-size="12" font-weight="600" fill="#94a3b8">Care stage</text>
+    <text x="52" y="239" font-size="13.5" font-weight="650" fill="#f1f5f9">Code care + Benchmarks &amp; evaluation</text>
+    <text x="52" y="270" font-size="12" font-weight="600" fill="#94a3b8">Verification depth</text>
+    <text x="52" y="288" font-size="13.5" font-weight="650" fill="#f1f5f9">Dynamic</text>
+    <text x="52" y="319" font-size="12" font-weight="600" fill="#94a3b8">Box type</text>
+    <text x="52" y="337" font-size="13.5" font-weight="650" fill="#f1f5f9">Black-box</text>
+    <text x="52" y="368" font-size="12" font-weight="600" fill="#94a3b8">Role</text>
+    <text x="52" y="386" font-size="13.5" font-weight="650" fill="#f1f5f9">Classic + Authoritative</text>
+    <text x="52" y="417" font-size="12" font-weight="600" fill="#94a3b8">Survey coverage</text>
+    <text x="52" y="435" font-size="13.5" font-weight="650" fill="#f1f5f9">Covered by surveys</text>
+    <path d="M464 300H488" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M488 293 496 300 488 307" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="528" y="126" font-size="13.5" font-weight="700" fill="#c7d2fe">Care stage: Code care</text>
+    <text x="528" y="172" font-size="13.5" font-weight="700" fill="#c7d2fe">Verification depth: Dynamic</text>
+    <text x="528" y="218" font-size="13.5" font-weight="700" fill="#c7d2fe">Contribution: Benchmark</text>
+    <text x="528" y="264" font-size="13.5" font-weight="700" fill="#c7d2fe">Role: Classic</text>
+    <text x="528" y="372" font-size="40" font-weight="750" fill="#f1f5f9">3</text>
+    <text x="565" y="372" font-size="15" font-weight="500" fill="#cbd5e1">papers</text>
+    <rect x="528" y="392" width="380" height="10" rx="5" fill="#262d37" stroke="#262d37"/>
+    <rect x="528" y="392" width="10.0" height="10" rx="5" fill="#a5b4fc" stroke="#a5b4fc"/>
+    <text x="528" y="428" font-size="12.5" font-weight="500" fill="#94a3b8">out of 1365 papers</text>
+    <path d="M528 452H908" stroke="#262d37"/>
+    <text x="528" y="480" font-size="12.5" font-weight="500" fill="#94a3b8">The same filter opens as a link:</text>
+    <text x="528" y="507" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" fill="#cbd5e1">papers/?layer=Code%20care&amp;depth=Dynamic</text>
+    <text x="528" y="526" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" fill="#cbd5e1">&amp;contribution=Benchmark&amp;role=Classic</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+name: Pull posts from the author's blog
+
+# The blog section of the website lists the posts of the author's blog that carry the collection's
+# tag. This workflow reads the blog's tag feed every day, commits what changed, and publishes the
+# site; so tagging a post on the blog is all it takes to list it here.
+
+on:
+  schedule:
+    - cron: "43 2 * * *" # every day at 02:43 UTC, after the blog's evening posts
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the tag feed of the blog
+        run: node scripts/sync-blog.mjs
+      - name: Check the site with the new list
+        run: npm test
+      - name: Commit what changed
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The blog's tagged posts did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog.json
+          git commit --quiet -m "Pull the blog's tagged posts" -m "Scheduled read of the tag feed of ${{ github.repository_owner }}.github.io."
+          git push --quiet
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: pull
+    if: needs.pull.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

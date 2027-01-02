@@ -1,0 +1,124 @@
+{
+ "understanding-verify": {
+  "taken": "2026-12-28",
+  "papers": 1365,
+  "projects": 837,
+  "papersByYear": {
+   "2022": 3,
+   "2023": 79,
+   "2024": 162,
+   "2025": 316,
+   "2026": 805
+  },
+  "papersByLayer": {
+   "Requirements care": 77,
+   "Design care": 93,
+   "Feature care": 158,
+   "Code care": 823,
+   "Release care": 18,
+   "Runtime care": 136,
+   "Verification orchestration": 134,
+   "Benchmarks & evaluation": 258,
+   "Whole lifecycle": 9
+  },
+  "projectsByLayer": {
+   "Requirements care": 16,
+   "Design care": 71,
+   "Feature care": 88,
+   "Code care": 622,
+   "Release care": 6,
+   "Runtime care": 42,
+   "Verification orchestration": 49,
+   "Benchmarks & evaluation": 3
+  },
+  "example": {
+   "id": "2406.12952",
+   "nickname": "SWT-Bench",
+   "year": 2024,
+   "facets": {
+    "contribution": [
+     "Benchmark"
+    ],
+    "layer": [
+     "Code care",
+     "Benchmarks & evaluation"
+    ],
+    "depth": [
+     "Dynamic"
+    ],
+    "box": [
+     "Black-box"
+    ],
+    "role": [
+     "Classic",
+     "Authoritative"
+    ],
+    "novelty": [
+     "Covered by surveys"
+    ]
+   },
+   "found": 3
+  }
+ },
+ "landscape-2026": {
+  "taken": "2026-12-28",
+  "papers": 1365,
+  "projects": 837,
+  "papersByYear": {
+   "2022": 3,
+   "2023": 79,
+   "2024": 162,
+   "2025": 316,
+   "2026": 805
+  },
+  "papersByLayer": {
+   "Requirements care": 77,
+   "Design care": 93,
+   "Feature care": 158,
+   "Code care": 823,
+   "Release care": 18,
+   "Runtime care": 136,
+   "Verification orchestration": 134,
+   "Benchmarks & evaluation": 258,
+   "Whole lifecycle": 9
+  },
+  "projectsByLayer": {
+   "Requirements care": 16,
+   "Design care": 71,
+   "Feature care": 88,
+   "Code care": 622,
+   "Release care": 6,
+   "Runtime care": 42,
+   "Verification orchestration": 49,
+   "Benchmarks & evaluation": 3
+  },
+  "example": {
+   "id": "2406.12952",
+   "nickname": "SWT-Bench",
+   "year": 2024,
+   "facets": {
+    "contribution": [
+     "Benchmark"
+    ],
+    "layer": [
+     "Code care",
+     "Benchmarks & evaluation"
+    ],
+    "depth": [
+     "Dynamic"
+    ],
+    "box": [
+     "Black-box"
+    ],
+    "role": [
+     "Classic",
+     "Authoritative"
+    ],
+    "novelty": [
+     "Covered by surveys"
+    ]
+   },
+   "found": 3
+  }
+ }
+}

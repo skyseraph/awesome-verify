@@ -1,0 +1,71 @@
+name: Refresh metadata
+
+# Keeps the collection current without anyone's help: stars, citation counts, and arXiv records are
+# synchronized, the README and the complete lists are regenerated, and whatever changed is
+# committed. A commit made with the repository's own token starts no workflow, so this workflow
+# calls the deployment itself. Change the schedule to refresh more or less often.
+
+on:
+  schedule:
+    - cron: "17 2 * * 1" # every Monday at 02:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One refresh at a time, so two runs never race for the same files.
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Synchronize arXiv, GitHub, and OpenAlex metadata
+          # The repository's own token allows 1,000 requests an hour per repository, and the sync asks
+          # two of them for every project (the repository and its latest release): past 500 projects
+          # the second half of the collection is never refreshed. A fine-grained personal access
+          # token, with no expiry and the read-only Contents permission, allows 5,000 an hour: add it
+          # as the secret SYNC_GITHUB_TOKEN to use it. Without the secret the default token is used.
+        env:
+          GITHUB_TOKEN: ${{ secrets.SYNC_GITHUB_TOKEN || github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: npm run sync
+      - name: Regenerate the README and the complete lists
+        run: npm run readme
+      - name: Check the collection
+        run: |
+          npm run validate
+          npm test
+      - name: Commit what changed
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed since the last refresh."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Quoted, so that git matches the lists itself: a part the generator has dropped is removed
+          # from the repository as well, and does not stay to fail every later commit with no change.
+          git add -A -- README.md data 'PAPERS*.md' 'PROJECTS*.md'
+          git commit --quiet -m "Refresh metadata from arXiv, GitHub, and OpenAlex" -m "Scheduled synchronization of $(date -u +%Y-%m-%d)."
+          git push --quiet
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

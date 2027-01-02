@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">各年份的论文数</title>
+  <desc id="desc">按提交年份统计的柱状图：2022 年 3 篇，2023 年 79 篇，2024 年 162 篇，2025 年 316 篇，2026 年 805 篇。</desc>
+  <rect x="1" y="1" width="958" height="398" rx="18" fill="#ffffff" stroke="#e4e8ef"/>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', -apple-system, sans-serif">
+    <text x="32" y="54" font-size="18" font-weight="700" fill="#0f172a">各年份的论文数</text>
+    <text x="928" y="54" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="end">共 1365 篇</text>
+    <path d="M72 350H928" stroke="#e4e8ef"/>
+    <text x="60" y="354" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">0</text>
+    <path d="M72 321.77777777777777H928" stroke="#e4e8ef"/>
+    <text x="60" y="325.77777777777777" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">100</text>
+    <path d="M72 293.55555555555554H928" stroke="#e4e8ef"/>
+    <text x="60" y="297.55555555555554" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">200</text>
+    <path d="M72 265.33333333333337H928" stroke="#e4e8ef"/>
+    <text x="60" y="269.33333333333337" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">300</text>
+    <path d="M72 237.11111111111111H928" stroke="#e4e8ef"/>
+    <text x="60" y="241.11111111111111" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">400</text>
+    <path d="M72 208.88888888888889H928" stroke="#e4e8ef"/>
+    <text x="60" y="212.88888888888889" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">500</text>
+    <path d="M72 180.66666666666669H928" stroke="#e4e8ef"/>
+    <text x="60" y="184.66666666666669" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">600</text>
+    <path d="M72 152.44444444444443H928" stroke="#e4e8ef"/>
+    <text x="60" y="156.44444444444443" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">700</text>
+    <path d="M72 124.22222222222223H928" stroke="#e4e8ef"/>
+    <text x="60" y="128.22222222222223" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">800</text>
+    <path d="M72 96H928" stroke="#e4e8ef"/>
+    <text x="60" y="100" font-size="12" font-weight="500" fill="#64748b" text-anchor="end">900</text>
+    <rect x="105.6" y="349.2" width="104" height="0.8" rx="8" fill="#4f46e5"/>
+    <text x="157.6" y="339.1533333333333" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+    <text x="157.6" y="378" font-size="14" font-weight="500" fill="#3f4a5f" text-anchor="middle">2022</text>
+    <rect x="276.8" y="327.7" width="104" height="22.3" rx="8" fill="#4f46e5"/>
+    <text x="328.79999999999995" y="317.70444444444445" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">79</text>
+    <text x="328.79999999999995" y="378" font-size="14" font-weight="500" fill="#3f4a5f" text-anchor="middle">2023</text>
+    <rect x="448.0" y="304.3" width="104" height="45.7" rx="8" fill="#4f46e5"/>
+    <text x="500" y="294.28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">162</text>
+    <text x="500" y="378" font-size="14" font-weight="500" fill="#3f4a5f" text-anchor="middle">2024</text>
+    <rect x="619.2" y="260.8" width="104" height="89.2" rx="8" fill="#4f46e5"/>
+    <text x="671.1999999999999" y="250.8177777777778" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">316</text>
+    <text x="671.1999999999999" y="378" font-size="14" font-weight="500" fill="#3f4a5f" text-anchor="middle">2025</text>
+    <rect x="790.4" y="122.8" width="104" height="227.2" rx="8" fill="#4f46e5"/>
+    <text x="842.4" y="112.8111111111111" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">805</text>
+    <text x="842.4" y="378" font-size="14" font-weight="500" fill="#3f4a5f" text-anchor="middle">2026</text>
+  </g>
+</svg>

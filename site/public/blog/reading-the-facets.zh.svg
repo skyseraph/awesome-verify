@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="608" viewBox="0 0 960 608" role="img" aria-labelledby="title desc">
+  <title id="title">读懂标签</title>
+  <desc id="desc">左侧是论文 SWT-Bench 及其六个标签；右侧是「代码看护、动态、基准、经典」这一筛选，匹配 1365 篇论文中的 3 篇。</desc>
+  <rect x="1" y="1" width="958" height="606" rx="18" fill="#ffffff" stroke="#e4e8ef"/>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', -apple-system, sans-serif">
+    <text x="52" y="60" font-size="17" font-weight="700" fill="#0f172a">每篇论文带有六个标签</text>
+    <text x="528" y="60" font-size="17" font-weight="700" fill="#0f172a">筛选就是一组标签</text>
+    <rect x="32" y="76" width="420" height="500" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="508" y="76" width="420" height="500" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="52" y="110" font-size="17" font-weight="700" fill="#3730a3">SWT-Bench</text>
+    <text x="52" y="132" font-size="12.5" font-weight="500" fill="#64748b">2024 · arXiv 预印本</text>
+    <text x="52" y="172" font-size="12" font-weight="600" fill="#64748b">贡献类型</text>
+    <text x="52" y="190" font-size="13.5" font-weight="650" fill="#0f172a">基准</text>
+    <text x="52" y="221" font-size="12" font-weight="600" fill="#64748b">看护环节</text>
+    <text x="52" y="239" font-size="13.5" font-weight="650" fill="#0f172a">代码看护 + 评测基准</text>
+    <text x="52" y="270" font-size="12" font-weight="600" fill="#64748b">验证层</text>
+    <text x="52" y="288" font-size="13.5" font-weight="650" fill="#0f172a">动态</text>
+    <text x="52" y="319" font-size="12" font-weight="600" fill="#64748b">盒型</text>
+    <text x="52" y="337" font-size="13.5" font-weight="650" fill="#0f172a">黑盒</text>
+    <text x="52" y="368" font-size="12" font-weight="600" fill="#64748b">角色</text>
+    <text x="52" y="386" font-size="13.5" font-weight="650" fill="#0f172a">经典 + 权威</text>
+    <text x="52" y="417" font-size="12" font-weight="600" fill="#64748b">综述覆盖</text>
+    <text x="52" y="435" font-size="13.5" font-weight="650" fill="#0f172a">综述已覆盖</text>
+    <path d="M464 300H488" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M488 293 496 300 488 307" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="528" y="126" font-size="13.5" font-weight="700" fill="#3730a3">看护环节: 代码看护</text>
+    <text x="528" y="172" font-size="13.5" font-weight="700" fill="#3730a3">验证层: 动态</text>
+    <text x="528" y="218" font-size="13.5" font-weight="700" fill="#3730a3">贡献类型: 基准</text>
+    <text x="528" y="264" font-size="13.5" font-weight="700" fill="#3730a3">角色: 经典</text>
+    <text x="528" y="372" font-size="40" font-weight="750" fill="#0f172a">3</text>
+    <text x="565" y="372" font-size="15" font-weight="500" fill="#3f4a5f">篇论文</text>
+    <rect x="528" y="392" width="380" height="10" rx="5" fill="#e4e8ef" stroke="#e4e8ef"/>
+    <rect x="528" y="392" width="10.0" height="10" rx="5" fill="#4f46e5" stroke="#4f46e5"/>
+    <text x="528" y="428" font-size="12.5" font-weight="500" fill="#64748b">占全部 1365 篇论文</text>
+    <path d="M528 452H908" stroke="#e4e8ef"/>
+    <text x="528" y="480" font-size="12.5" font-weight="500" fill="#64748b">同一个筛选可以直接打开：</text>
+    <text x="528" y="507" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" fill="#3f4a5f">papers/?layer=Code%20care&amp;depth=Dynamic</text>
+    <text x="528" y="526" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" fill="#3f4a5f">&amp;contribution=Benchmark&amp;role=Classic</text>
+  </g>
+</svg>

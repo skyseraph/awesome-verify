@@ -1,0 +1,6 @@
+# Issues that add an entry or report an error use the forms in this directory.
+blank_issues_enabled: true
+contact_links:
+  - name: "How to contribute / 如何贡献"
+    url: "https://github.com/skyseraph/awesome-verify/blob/main/CONTRIBUTING.md"
+    about: "Inclusion criteria and the ways to add an entry. / 收录标准与新增条目的方法。"

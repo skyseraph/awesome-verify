@@ -1,0 +1,124 @@
+name: Draft an entry from an issue
+
+# An issue written with the "Suggest a paper" or "Suggest a project" form becomes a draft pull
+# request. scripts/add-entry.mjs reads the answers, fetches the metadata, and adds the record with
+# the README and the complete lists regenerated. The metadata is then synchronized as after any
+# other change, and the checks run here: a pull request opened with the repository's own token does
+# not start the "Check collection" workflow. Nothing reaches the main branch without a review.
+
+on:
+  issues:
+    types: [opened, reopened]
+
+# The draft is pushed and opened, and the issue is answered, with the repository's own token.
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# One draft per issue; an issue reopened with what was missing replaces the draft made before.
+concurrency:
+  group: intake-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  draft:
+    # A bot's own issue must not start this again, and a pull request is an issue only in form.
+    if: github.event.issue.user.type != 'Bot' && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The issue body is untrusted text. It is written to a file for the script, never put on a command line.
+      - name: Save the issue for the script
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const fs = require("fs");
+            fs.writeFileSync(`${process.env.RUNNER_TEMP}/issue.json`, JSON.stringify({ number: issue.number, author: issue.user.login, body: issue.body ?? "" }));
+      - name: Read the answers and add the entry
+        id: entry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/add-entry.mjs --issue "$RUNNER_TEMP/issue.json" --report "$RUNNER_TEMP/report.json"
+          echo "outcome=$(jq -r .outcome "$RUNNER_TEMP/report.json")" >> "$GITHUB_OUTPUT"
+      - name: Synchronize the metadata and run the checks of the collection
+        if: steps.entry.outputs.outcome == 'drafted'
+          # The repository's own token allows 1,000 requests an hour per repository, and the sync asks
+          # two of them for every project (the repository and its latest release): past 500 projects
+          # the second half of the collection is never refreshed. A fine-grained personal access
+          # token, with no expiry and the read-only Contents permission, allows 5,000 an hour: add it
+          # as the secret SYNC_GITHUB_TOKEN to use it. Without the secret the default token is used.
+        env:
+          GITHUB_TOKEN: ${{ secrets.SYNC_GITHUB_TOKEN || github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          npm run sync:papers
+          npm run sync:projects
+          # Citation counts are refreshed on the schedule too, so a busy OpenAlex only delays them.
+          npm run sync:citations || echo "OpenAlex did not answer; citation counts wait for the scheduled refresh."
+          npm run readme
+          npm run validate
+          npm test
+      - name: Build the website with the entry in it
+        if: steps.entry.outputs.outcome == 'drafted'
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+      - name: Push the branch and open the draft pull request
+        id: pull
+        if: steps.entry.outputs.outcome == 'drafted'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/report.json
+        run: |
+          branch="$(jq -r .branch "$REPORT")"
+          title="$(jq -r .pullTitle "$REPORT")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          # Quoted, so that git matches the lists itself and a dropped part is removed as well.
+          git add -A -- README.md data 'PAPERS*.md' 'PROJECTS*.md'
+          git commit --quiet -m "Add $(jq -r .kind "$REPORT") $(jq -r .id "$REPORT")" -m "Suggested in #${{ github.event.issue.number }}."
+          git push --force --quiet origin "$branch"
+          jq -r .pullBody "$REPORT" > "$RUNNER_TEMP/pull-body.md"
+          gh label create addition --color 5319E7 --description "Adds an entry to the collection" --force
+          # An issue that was reopened already has its pull request; its branch is the one just pushed.
+          existing="$(gh pr list --head "$branch" --state all --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh pr reopen "$existing" 2>/dev/null || true
+            gh pr edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/pull-body.md" --add-label addition
+            url="$(gh pr view "$existing" --json url --jq .url)"
+          else
+            url="$(gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pull-body.md" --label addition)"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Link the draft on the issue
+        if: steps.entry.outputs.outcome == 'drafted' && steps.pull.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPORT: ${{ runner.temp }}/report.json
+          PULL: ${{ steps.pull.outputs.url }}
+        run: |
+          { jq -r .comment "$REPORT"; printf '\n%s\n' "$PULL"; } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          kind="$(jq -r .kind "$REPORT")"
+          gh label create "add-$kind" --color C5DEF5 --description "Suggests a $kind for the collection" --force
+          gh issue edit "$ISSUE" --add-label "add-$kind"
+      - name: Tell what is missing
+        if: steps.entry.outputs.outcome == 'rejected'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPORT: ${{ runner.temp }}/report.json
+        run: |
+          jq -r .comment "$REPORT" > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          gh label create "needs-info" --color FBCA04 --description "Cannot be drafted yet; see the comment" --force
+          gh issue edit "$ISSUE" --add-label "needs-info"

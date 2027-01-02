@@ -1,0 +1,14 @@
+# Scratch notes and the reference clone used while building the collection
+.work/
+.ref/
+
+# Documents and exports for the maintainers, not part of the published repository
+inner/
+
+# Dependencies and build output
+node_modules/
+site/dist/
+
+# Editors and system files
+.DS_Store
+*.log

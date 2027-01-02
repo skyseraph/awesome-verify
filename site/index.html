@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Awesome Verify — AI-Native Quality Assurance and Verification: Papers and Open-Source Projects</title>
+    <meta
+      name="description"
+      content="A curated, filterable collection of research papers and open-source projects for AI-native quality assurance and verification: checking and testing what AI-generated code and coding agents produce, across the software life cycle."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Theme and language are set before the first paint, so the page never flashes.
+      (function () {
+        try {
+          var savedLang = localStorage.getItem("%REPOSITORY%-lang");
+          var lang =
+            savedLang === "en" || savedLang === "zh"
+              ? savedLang
+              : navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0
+                ? "zh"
+                : "en";
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
+          var saved = localStorage.getItem("%REPOSITORY%-theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

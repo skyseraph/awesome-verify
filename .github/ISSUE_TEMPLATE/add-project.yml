@@ -1,0 +1,125 @@
+name: "Suggest a project / 推荐开源项目"
+description: "Propose an open-source project that verifies or tests what AI generates. / 向合集推荐一个验证或测试 AI 产出的开源项目。"
+title: "[Project] "
+labels: ["add-project", "intake"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: "GitHub repository / GitHub 仓库"
+      description: "The repository's link or its owner/name. It must be public, have source code, and not be archived. / 仓库链接或 owner/name；须公开、有源码、未归档。"
+      placeholder: "https://github.com/SWE-agent/SWE-agent"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: "Project name / 项目名称"
+      description: "How the project calls itself; the repository's name is used when left empty. / 项目自己的名字；留空则用仓库名。"
+  - type: checkboxes
+    id: facet-layer
+    attributes:
+      label: "Care stage / 看护环节"
+      description: "The stage of the AI-native care workflow a project is built for. A project can serve several. The paper collection is organized by the same stages, plus the whole lifecycle for surveys."
+      options:
+        - label: "Requirements care · 需求看护"
+        - label: "Design care · 设计看护"
+        - label: "Feature care · 特性看护"
+        - label: "Code care · 代码看护"
+        - label: "Release care · 发布看护"
+        - label: "Runtime care · 线上与运行时看护"
+        - label: "Verification orchestration · 验证编排"
+        - label: "Benchmarks & evaluation · 评测基准"
+  - type: checkboxes
+    id: facet-package
+    attributes:
+      label: "Packaging / 交付形态"
+      description: "How a project is delivered and used."
+      options:
+        - label: "Framework · 框架"
+        - label: "Library or SDK · 库或 SDK"
+        - label: "Tool or CLI · 工具或命令行"
+        - label: "Integration · 集成与插件"
+        - label: "Application or platform · 应用或平台"
+        - label: "Service or environment · 服务或环境"
+  - type: checkboxes
+    id: facet-depth
+    attributes:
+      label: "Verification depth / 验证层"
+      description: "The five levels of verification by depth, the vertical axis of the domain map in the report."
+      options:
+        - label: "Prevention · 事前预防"
+        - label: "Rules · 规则"
+        - label: "Semantic · 语义"
+        - label: "Dynamic · 动态"
+        - label: "Specialized · 专项"
+  - type: checkboxes
+    id: facet-box
+    attributes:
+      label: "Box type / 盒型"
+      description: "How much of the inside of the artifact under test the verifier can see."
+      options:
+        - label: "White-box · 白盒"
+        - label: "Semantic white-box · 语义白盒"
+        - label: "Grey-box · 灰盒"
+        - label: "Black-box · 黑盒"
+  - type: checkboxes
+    id: facet-maturity
+    attributes:
+      label: "Maturity / 成熟度"
+      description: "How far a project has come, as judged when it was surveyed."
+      options:
+        - label: "Production · 生产可用"
+        - label: "Experimental · 实验性"
+        - label: "Proof of concept · 概念验证"
+        - label: "Archived · 已归档"
+  - type: checkboxes
+    id: facet-governance
+    attributes:
+      label: "Governance / 治理"
+      description: "Who starts and maintains the project."
+      options:
+        - label: "Company-backed · 公司主导"
+        - label: "Community · 社区"
+        - label: "Individual · 个人"
+        - label: "Foundation · 基金会"
+  - type: checkboxes
+    id: facet-activity
+    attributes:
+      label: "Activity / 活跃度"
+      description: "How active the repository was over the last 90 days, as seen when it was surveyed."
+      options:
+        - label: "High · 高"
+        - label: "Medium · 中"
+        - label: "Low · 低"
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary in English / 英文摘要"
+      description: "One or two sentences, up to 900 characters: what the work does and what it found, with the numbers as the authors report them. No praise, no predictions."
+    validations:
+      required: true
+  - type: textarea
+    id: summaryZh
+    attributes:
+      label: "Summary in Chinese / 中文摘要"
+      description: "The same content in Chinese, system names kept in English. Leave empty and a maintainer writes it."
+  - type: input
+    id: docs
+    attributes:
+      label: "Documentation / 文档链接"
+      description: "An HTTPS link to the documentation. Leave empty to use the repository's homepage. / 文档的 HTTPS 链接；留空则用仓库主页。"
+      placeholder: "https://docs.example.com"
+  - type: input
+    id: paper
+    attributes:
+      label: "Linked paper / 关联论文"
+      description: "The arXiv id of a paper already in the collection whose official code this repository is. / 该仓库是其官方代码的论文编号；论文须已在合集中。"
+      placeholder: "2405.15793"
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Before you submit / 提交前"
+      options:
+        - label: "I read the project and checked it against the inclusion criteria in CONTRIBUTING.md. / 我已读过项目 README，并对照过 CONTRIBUTING.md 的收录标准。"
+          required: true

@@ -1,0 +1,25 @@
+name: "Report an error / 纠错"
+description: "A wrong summary, a label that fits badly, or a dead link. / 摘要有误、标签不当或链接失效。"
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: "Entry / 条目"
+      description: "A link to the paper, the repository, or its page on the website. / 论文、仓库或网站详情页的链接。"
+      placeholder: "https://arxiv.org/abs/2405.15793"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What is wrong / 问题所在"
+      description: "Quote the sentence or name the label. / 请引用原句或指出标签。"
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: "Suggested fix / 修改建议"
+      description: "What it should say instead, with a source where there is one. / 应改成什么；如有依据请附来源。"

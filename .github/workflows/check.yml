@@ -1,0 +1,33 @@
+name: Check collection
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      # Everything outside the site is plain Node: the collection, the generators, and their tests.
+      - run: npm test
+      - run: node scripts/validate.mjs
+      - run: node scripts/generate-readme.mjs --check
+      - run: node scripts/generate-figures.mjs --check
+      - run: node scripts/generate-themes.mjs --check
+      - run: node scripts/generate-forms.mjs --check
+      # The website must build from the same data.
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site

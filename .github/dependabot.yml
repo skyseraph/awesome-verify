@@ -1,0 +1,12 @@
+# Keeps the site's npm dependencies and the workflow actions themselves current; the collection's
+# own scripts have no dependencies to update.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

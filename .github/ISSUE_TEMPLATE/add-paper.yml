@@ -1,0 +1,116 @@
+name: "Suggest a paper / 推荐论文"
+description: "Propose a research paper on AI-native quality care for the collection. / 向合集推荐一篇 AI Native 质量看护的论文。"
+title: "[Paper] "
+labels: ["add-paper", "intake"]
+body:
+  - type: input
+    id: arxiv
+    attributes:
+      label: "arXiv link or id / arXiv 链接或编号"
+      description: "The paper's page on arXiv, its id, or a PDF link. / 论文在 arXiv 上的链接或编号。"
+      placeholder: "https://arxiv.org/abs/2405.15793"
+    validations:
+      required: true
+  - type: input
+    id: nickname
+    attributes:
+      label: "Short name / 简称"
+      description: "The name the paper gives its own system or benchmark, such as SWE-agent. Leave empty when it has none. / 论文自己使用的名称；没有就留空。"
+  - type: checkboxes
+    id: facet-layer
+    attributes:
+      label: "Care stage / 看护环节"
+      description: "The stage of the AI-native care workflow a paper studies or builds. The project collection and this README are organized by the same stages."
+      options:
+        - label: "Requirements care · 需求看护"
+        - label: "Design care · 设计看护"
+        - label: "Feature care · 特性看护"
+        - label: "Code care · 代码看护"
+        - label: "Release care · 发布看护"
+        - label: "Runtime care · 线上与运行时看护"
+        - label: "Verification orchestration · 验证编排"
+        - label: "Benchmarks & evaluation · 评测基准"
+        - label: "Whole lifecycle · 全作业流"
+  - type: checkboxes
+    id: facet-contribution
+    attributes:
+      label: "Contribution / 贡献类型"
+      description: "The kind of contribution a paper makes to AI-native quality care. A paper can combine several."
+      options:
+        - label: "Method · 方法"
+        - label: "System · 系统"
+        - label: "Benchmark · 基准"
+        - label: "Empirical study · 实证研究"
+        - label: "Survey · 综述"
+        - label: "Position · 观点"
+  - type: checkboxes
+    id: facet-depth
+    attributes:
+      label: "Verification depth / 验证层"
+      description: "The five levels of verification by depth, the vertical axis of the domain map in the report."
+      options:
+        - label: "Prevention · 事前预防"
+        - label: "Rules · 规则"
+        - label: "Semantic · 语义"
+        - label: "Dynamic · 动态"
+        - label: "Specialized · 专项"
+  - type: checkboxes
+    id: facet-box
+    attributes:
+      label: "Box type / 盒型"
+      description: "How much of the inside of the artifact under test the verifier can see."
+      options:
+        - label: "White-box · 白盒"
+        - label: "Semantic white-box · 语义白盒"
+        - label: "Grey-box · 灰盒"
+        - label: "Black-box · 黑盒"
+  - type: checkboxes
+    id: facet-role
+    attributes:
+      label: "Role / 角色"
+      description: "Where a paper sits in the field, by citation and time window, as judged during the tech-insight survey."
+      options:
+        - label: "Classic · 经典"
+        - label: "Authoritative · 权威"
+        - label: "Frontier · 前沿"
+        - label: "Latest · 最新"
+        - label: "Other · 其它"
+  - type: checkboxes
+    id: facet-novelty
+    attributes:
+      label: "Survey coverage / 综述覆盖"
+      description: "Whether the paper appeared after the cut-off of the most recent survey covering its cell. Surveys in this field date quickly; this dimension finds the work they have not caught up with."
+      options:
+        - label: "After the latest survey · 综述截稿后的新进展"
+        - label: "Covered by surveys · 综述已覆盖"
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary in English / 英文摘要"
+      description: "One or two sentences, up to 900 characters: what the work does and what it found, with the numbers as the authors report them. No praise, no predictions."
+    validations:
+      required: true
+  - type: textarea
+    id: summaryZh
+    attributes:
+      label: "Summary in Chinese / 中文摘要"
+      description: "The same content in Chinese, system names kept in English. Leave empty and a maintainer writes it."
+  - type: input
+    id: code
+    attributes:
+      label: "Official code repository / 官方代码仓库"
+      description: "The HTTPS link to the repository the paper names as its official code, if any. / 论文指明的官方代码仓库链接；没有就留空。"
+      placeholder: "https://github.com/SWE-agent/SWE-agent"
+  - type: input
+    id: venue
+    attributes:
+      label: "Venue / 发表处"
+      description: "Only when the arXiv record, the publisher, or the authors state the acceptance, as in ICSE 2026. / 仅当来源写明录用信息时填写，如 ICSE 2026。"
+      placeholder: "ICLR 2024"
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Before you submit / 提交前"
+      options:
+        - label: "I read the paper and checked it against the inclusion criteria in CONTRIBUTING.md. / 我已读过论文，并对照过 CONTRIBUTING.md 的收录标准。"
+          required: true

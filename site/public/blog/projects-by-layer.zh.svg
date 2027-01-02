@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="396" viewBox="0 0 960 396" role="img" aria-labelledby="title desc">
+  <title id="title">各看护环节的项目数</title>
+  <desc id="desc">按看护环节排列的项目条形图：代码看护 622，特性看护 88，设计看护 71，验证编排 49，线上与运行时看护 42，需求看护 16，发布看护 6，评测基准 3。一个条目可以计入多个环节。</desc>
+  <rect x="1" y="1" width="958" height="394" rx="18" fill="#ffffff" stroke="#e4e8ef"/>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', -apple-system, sans-serif">
+    <text x="32" y="54" font-size="18" font-weight="700" fill="#0f172a">各看护环节的项目数</text>
+    <text x="32" y="78" font-size="12.5" font-weight="500" fill="#64748b">一个项目可以跨越多个环节</text>
+    <text x="928" y="54" font-size="13.5" font-weight="500" fill="#64748b" text-anchor="end">共 837 项目</text>
+    <text x="32" y="117" font-size="14" font-weight="500" fill="#3f4a5f">代码看护</text>
+    <rect x="268" y="104" width="600.0" height="16" rx="5" fill="#4f46e5"/>
+    <text x="878" y="117" font-size="13.5" font-weight="700" fill="#0f172a">622</text>
+    <text x="32" y="151" font-size="14" font-weight="500" fill="#3f4a5f">特性看护</text>
+    <rect x="268" y="138" width="84.9" height="16" rx="5" fill="#4f46e5"/>
+    <text x="362.8874598070739" y="151" font-size="13.5" font-weight="700" fill="#0f172a">88</text>
+    <text x="32" y="185" font-size="14" font-weight="500" fill="#3f4a5f">设计看护</text>
+    <rect x="268" y="172" width="68.5" height="16" rx="5" fill="#4f46e5"/>
+    <text x="346.4887459807074" y="185" font-size="13.5" font-weight="700" fill="#0f172a">71</text>
+    <text x="32" y="219" font-size="14" font-weight="500" fill="#3f4a5f">验证编排</text>
+    <rect x="268" y="206" width="47.3" height="16" rx="5" fill="#4f46e5"/>
+    <text x="325.2668810289389" y="219" font-size="13.5" font-weight="700" fill="#0f172a">49</text>
+    <text x="32" y="253" font-size="14" font-weight="500" fill="#3f4a5f">线上与运行时看护</text>
+    <rect x="268" y="240" width="40.5" height="16" rx="5" fill="#4f46e5"/>
+    <text x="318.5144694533762" y="253" font-size="13.5" font-weight="700" fill="#0f172a">42</text>
+    <text x="32" y="287" font-size="14" font-weight="500" fill="#3f4a5f">需求看护</text>
+    <rect x="268" y="274" width="15.4" height="16" rx="5" fill="#4f46e5"/>
+    <text x="293.43408360128615" y="287" font-size="13.5" font-weight="700" fill="#0f172a">16</text>
+    <text x="32" y="321" font-size="14" font-weight="500" fill="#3f4a5f">发布看护</text>
+    <rect x="268" y="308" width="5.8" height="16" rx="5" fill="#4f46e5"/>
+    <text x="283.7877813504823" y="321" font-size="13.5" font-weight="700" fill="#0f172a">6</text>
+    <text x="32" y="355" font-size="14" font-weight="500" fill="#3f4a5f">评测基准</text>
+    <rect x="268" y="342" width="2.9" height="16" rx="5" fill="#4f46e5"/>
+    <text x="280.89389067524115" y="355" font-size="13.5" font-weight="700" fill="#0f172a">3</text>
+  </g>
+</svg>

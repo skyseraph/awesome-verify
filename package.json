@@ -1,0 +1,36 @@
+{
+  "name": "awesome-verify",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A curated, filterable collection of research papers and open-source projects for AI-native quality assurance and verification: checking and testing what AI-generated code and coding agents produce.",
+  "author": "skyseraph (https://skyseraph.github.io/)",
+  "homepage": "https://skyseraph.github.io/awesome-verify/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skyseraph/awesome-verify.git"
+  },
+  "bugs": "https://github.com/skyseraph/awesome-verify/issues",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-papers.mjs && node scripts/sync-projects.mjs && node scripts/sync-citations.mjs",
+    "sync:papers": "node scripts/sync-papers.mjs",
+    "sync:projects": "node scripts/sync-projects.mjs",
+    "sync:citations": "node scripts/sync-citations.mjs",
+    "sync:blog": "node scripts/sync-blog.mjs",
+    "validate": "node scripts/validate.mjs",
+    "readme": "node scripts/generate-readme.mjs",
+    "forms": "node scripts/generate-forms.mjs",
+    "figures": "node scripts/generate-figures.mjs",
+    "themes": "node scripts/generate-themes.mjs",
+    "assets": "node scripts/generate-figures.mjs && node scripts/generate-themes.mjs",
+    "add": "node scripts/add-entry.mjs",
+    "fresh": "node scripts/start-fresh.mjs",
+    "import": "node scripts/import-records.mjs",
+    "merge": "node scripts/merge-records.mjs",
+    "export:posts": "node scripts/export-posts.mjs",
+    "test": "node --test \"scripts/*.test.mjs\""
+  }
+}
